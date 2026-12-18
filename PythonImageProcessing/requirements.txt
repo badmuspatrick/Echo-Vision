@@ -1,0 +1,7 @@
+flask
+werkzeug
+openai>=1.0
+pillow
+opencv-python
+torch
+torchvision
