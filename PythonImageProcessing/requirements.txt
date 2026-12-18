@@ -1,7 +1,9 @@
 flask
 werkzeug
-openai>=1.0
+openai>=1.40
 pillow
-opencv-python
-torch
-torchvision
+opencv-python-headless
+
+# Only for the Vision Transformer experiment (transformer.py), not the server:
+# torch
+# torchvision

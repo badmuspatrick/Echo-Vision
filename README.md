@@ -20,7 +20,7 @@ Flutter app  ──photo/video──▶  Flask server  ──▶  OpenAI vision 
 ```
 
 1. The app uploads the photo or video to the server (`/upload`).
-2. The server sends the image, or frames taken from the video, to OpenAI's vision model and returns a short description.
+2. The server sends the image, or up to 10 frames taken from the video, to an OpenAI model that can read images, and returns a short description.
 3. Follow-up questions go to `/image_info/<id>?query=...`, and the server answers them about the same file.
 
 ## Tech
@@ -57,7 +57,9 @@ export OPENAI_API_KEY=your-key-here
 cd openai && python api.py
 ```
 
-The server runs on port 8888. Never put your API key in the code.
+The server runs on port 8888 and uses `gpt-6-luna` by default. To use another OpenAI model that accepts images, set `OPENAI_MODEL` before starting it. Never put your API key in the code.
+
+The Vision Transformer experiment needs PyTorch as well (`pip install torch torchvision`), but the server doesn't.
 
 ### 2. App
 
@@ -70,8 +72,9 @@ Without `SERVER_URL`, the app uses `http://10.0.2.2:8888`, which reaches a serve
 
 ## Status
 
-This is a university prototype from 2024 and is no longer maintained. Known limits:
+This is a university prototype from 2024, updated in 2026 to use a current OpenAI model. Known limits:
 
-- The server uses `gpt-4-vision-preview`, which OpenAI has retired, so it needs a current vision model before it will answer.
 - Descriptions are kept in memory, so they are lost when the server restarts.
+- Uploaded files are kept in `PythonImageProcessing/openai/server_pics/` until you delete them.
+- The server is for local testing only: it has no login, so don't expose it to the internet.
 - The sign-in buttons on the onboarding screens are placeholders.
